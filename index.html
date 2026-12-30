@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt" data-tema="claro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="W.er1fx"><title>W.er1fx Trading</title>
+<style>
+:root{--fundo:#fff;--papel:#f6f8fc;--texto:#111a2c;--suave:#5d6a82;--linha:#dde4ef;--azul:#1d5fd6;--sobre:#fff;--verde:#0a7f45;--erro:#c62828;color-scheme:light}
+:root[data-tema="escuro"]{--fundo:#06090f;--papel:#101826;--texto:#eef4ff;--suave:#93a4c0;--linha:#1f2c44;--azul:#4a94ff;--sobre:#000;--verde:#22d37a;--erro:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;display:flex;background:var(--fundo);color:var(--texto);font:15px/1.5 "Segoe UI",Roboto,sans-serif}
+nav{width:220px;flex:none;height:100vh;position:sticky;top:0;padding:18px 12px;background:var(--papel);border-right:1px solid var(--linha)}
+.logo{display:block;font-size:1.5rem;font-weight:800;color:var(--azul);margin:0 8px 16px}
+nav a{display:block;padding:9px 10px;border-radius:8px;color:var(--texto);text-decoration:none;margin-bottom:3px}
+nav a.ativo{background:var(--azul);color:var(--sobre);font-weight:bold}
+main{flex:1;min-width:0;max-width:1200px;margin:auto;padding:20px}
+header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--linha);padding-bottom:14px;margin-bottom:16px}
+h1{margin:0;font-size:2rem}h2{font-size:1.05rem;margin:24px 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.c{background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.v{font-size:1.7rem;font-weight:bold}.s{color:var(--suave)}.p{color:var(--verde)}.n{color:var(--erro)}
+label{display:block}input,select{width:100%;padding:10px;font-size:16px;color:var(--texto);background:var(--fundo);border:1px solid var(--linha);border-radius:8px}
+header select{width:auto;max-width:220px}
+button{font:inherit;font-weight:bold;min-height:42px;padding:9px 14px;border:1px solid var(--azul);border-radius:10px;background:none;color:var(--azul);cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 14px #1d5fd633}button:active{transform:scale(.96)}
+.cheio{background:var(--azul);color:var(--sobre)}
+.l{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.barra{height:9px;background:var(--linha);border-radius:99px;overflow:hidden}.barra i{display:block;height:100%;background:var(--verde);transition:width .4s}
+body{background:var(--papel)}nav{background:var(--fundo)}
+.c{background:var(--fundo);box-shadow:0 4px 18px #1b2a4a0f}
+.kpi{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+.kpi .c{flex-direction:row;justify-content:space-between;align-items:center}
+.kpi .v{display:block;font-size:1.45rem}
+.anel{width:58px;height:58px;flex:none;border-radius:50%;background:conic-gradient(var(--verde) calc(var(--p)*1%),var(--linha) 0);-webkit-mask:radial-gradient(circle,#0000 56%,#000 58%);mask:radial-gradient(circle,#0000 56%,#000 58%)}
+.duas{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+#lado{display:grid;gap:12px}#mes{margin:0;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr) 1.3fr;gap:5px;font-size:.75rem}
+.cal>*{border:1px solid var(--linha);border-radius:8px;min-height:62px;padding:4px;text-align:right;overflow:hidden}
+.cal>b{min-height:0;text-align:center}.cal .vazio{border-color:transparent}
+.cal .ganho{background:#0a7f4522;border-color:var(--verde)}.cal .perda{background:#c6282822;border-color:var(--erro)}
+.cal .semana{text-align:left;background:var(--papel)}
+dialog{width:min(640px,94vw);max-height:92vh;border:1px solid var(--linha);border-radius:18px;padding:22px;background:var(--fundo);color:var(--texto)}
+dialog::backdrop{background:#030712aa;backdrop-filter:blur(4px)}
+dialog h2{margin-top:0}dialog .g{margin-bottom:12px}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tipos button{border-color:var(--linha);color:var(--texto);padding:14px}.tipos small{display:block;color:var(--suave);font-weight:normal}
+.tipos .on{border:2px solid var(--azul);background:#1d5fd614}
+summary{cursor:pointer;color:var(--azul);margin-bottom:10px}
+@media(max-width:1000px){.duas{grid-template-columns:1fr}}
+nav{overflow-y:auto;transition:transform .25s,margin .25s}
+body.oculto nav{margin-left:-220px}
+main{max-width:1400px;width:100%}
+.topo{display:flex;align-items:center;gap:12px}#menu{font-size:1.2rem;padding:6px 14px}
+.bloco{margin-top:14px}.bloco h2{margin:0 0 8px}
+.rolar{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;font-size:.75rem;text-transform:uppercase;color:var(--suave);font-weight:600}
+th,td{padding:12px 10px;border-bottom:1px solid var(--linha)}td small{display:block}td .barra{width:130px}
+tbody tr:hover{background:var(--papel)}
+.selo{border:1px solid currentColor;border-radius:99px;padding:3px 10px;font-size:.8rem}
+.cal{gap:7px;font-size:.85rem}.cal>*{min-height:108px;padding:8px}.cal>b{min-height:0;padding:4px}
+@media(max-width:750px){
+body{display:block}
+nav{position:fixed;left:0;top:0;bottom:0;height:auto;z-index:10;transform:translateX(-100%)}
+body.aberto nav{transform:none}body.aberto #fundo{position:fixed;inset:0;background:#0008;z-index:9}
+body.oculto nav{margin-left:0}
+main{padding:10px}.kpi{grid-template-columns:1fr 1fr}.kpi .anel{width:40px;height:40px}.kpi .v{font-size:1.15rem}
+.c{padding:10px}.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;font-size:.62rem}.cal>*{min-height:62px;padding:3px}
+.cal .semana,.cal .h-semana{display:none}
+}
+#g-hist .l{align-items:center;border-bottom:1px solid var(--linha);padding:6px 0}
+#gerir h2{margin:14px 0 8px}
+label,nav a,summary,.s,.c>span,td,#g-hist span{font-weight:400}nav a.ativo{font-weight:700}
+h1,h2,.v{font-weight:800}th{font-weight:700}td small{font-weight:400}
+.cal>b{font-weight:700}.cal>div{font-weight:400}
+.cal .ganho,.cal .perda{color:#fff;border-width:2px}
+.cal .ganho{background:#0a7f45;border-color:#0a7f45}.cal .perda{background:#c62828;border-color:#c62828}
+.cal .ganho div,.cal .perda div{font-size:1.3rem;font-weight:900;text-align:center;margin-top:8px}
+.cal .ganho small,.cal .perda small{display:block;text-align:center;font-weight:400}
+.cal .semana div{font-size:1.1rem;font-weight:900}
+@media(max-width:750px){.cal .ganho div,.cal .perda div{font-size:.68rem;margin-top:4px;overflow-wrap:anywhere}.cal .ganho small,.cal .perda small{display:none}}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;color:var(--texto);background:var(--fundo);border:1px solid var(--linha);border-radius:8px;margin-bottom:8px}
+.passos{margin:0 0 14px}
+.zona{display:block;border:2px dashed var(--azul);border-radius:14px;padding:22px;text-align:center;cursor:pointer}
+.prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+figure{margin:0;position:relative}figure img{width:100%;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--linha);cursor:zoom-in}
+figcaption{font-size:.75rem;text-align:center}figure button{position:absolute;top:4px;right:4px;min-height:0;padding:2px 8px;background:var(--fundo)}
+#ver{width:96vw;max-width:1300px}#ver img{width:100%;display:block;margin-bottom:10px}
+.v,.mono,.cal,td{font-variant-numeric:tabular-nums;font-family:Consolas,"SF Mono",monospace}
+.c{transition:transform .2s,border-color .2s}.kpi .c:hover,.trade:hover{transform:translateY(-3px);border-color:var(--azul)}
+.trade{border-left:5px solid var(--linha)}.trade.ganhou{border-left-color:var(--verde)}.trade.perdeu{border-left-color:var(--erro)}
+.rapido{display:grid;gap:10px;margin-bottom:12px}.seg{display:flex;gap:8px}.seg button{flex:1;border-color:var(--linha);color:var(--texto)}
+.seg .on{background:var(--azul);color:var(--sobre)}.seg .v1,.seg .vCompra{background:#0a7f45;color:#fff}.seg .v-1,.seg .vVenda{background:#c62828;color:#fff}
+#t-janela{width:min(780px,96vw)}
+.canto{width:min(360px,100%);margin-left:auto;padding:12px}.canto h2{font-size:.95rem}
+.cal [role=button]{cursor:pointer;transition:transform .15s}.cal [role=button]:hover{transform:scale(1.05);box-shadow:0 6px 16px #0004}
+#dia-janela{width:min(900px,96vw)}
+.prints.medias{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.medias figure img{height:170px}
+.aviso-c{border:2px solid var(--erro);color:var(--erro);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700}
+.ver-em{align-items:center;justify-content:flex-end;margin:0 0 10px}.ver-em select{width:auto}
+.linha-g{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--linha);padding:4px 0}
+.abre{display:block;margin:18px auto 0 0}
+#stats{width:min(1100px,97vw);background:#050505;color:#f2f2f2;border-color:#222;--fundo:#141414;--papel:#1d1d1d;--texto:#f2f2f2;--suave:#9a9a9a;--linha:#2a2a2a;--verde:#1fc41f;--erro:#ff453a;color-scheme:dark}
+#stats .c{background:#141414;box-shadow:none}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.abas button{border-color:transparent;color:#9a9a9a}.abas .on{background:#222;color:#fff}#stats-fechar{margin-left:auto}
+.pro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pro .c{font-family:inherit}.larga{grid-column:span 2}
+.par{display:flex;justify-content:space-between;border-top:1px solid #262626;padding-top:4px;font-size:.85rem;color:#9a9a9a}.par b{color:#f2f2f2}.par b.p{color:var(--verde)}.par b.n{color:var(--erro)}
+.ticks{display:flex;gap:3px;height:24px;margin:6px 0}.ticks i{flex:1;background:var(--erro);border-radius:2px}.ticks i.g{background:var(--verde)}
+.pro .anel{width:74px;height:74px;align-self:flex-end;margin-top:-40px}
+.pro svg{width:100%;height:auto}.pro text{fill:#cfcfcf;font-size:11px}
+@media(max-width:750px){.pro{grid-template-columns:1fr 1fr}}@media(max-width:450px){.pro{grid-template-columns:1fr}.larga{grid-column:auto}}
+.acoes{margin:0 0 12px}#d-contas{width:min(1100px,97vw)}
+/* visual unificado */
+.logo b{color:var(--texto)}
+.c,.kpi .c{box-shadow:none;border-radius:12px;padding:18px}
+button,input,select,textarea{border-radius:8px}button{font-weight:600}button:hover{box-shadow:none}
+h1{font-size:1.6rem}h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
+header{margin-bottom:16px}header .l{margin:0;align-items:center}.so-dash{display:flex;gap:8px;flex-wrap:wrap}.so-dash select{width:auto}
+.kpi{grid-template-columns:repeat(4,1fr)}.kpi .v{font-size:1.6rem}
+.meio{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:12px}.meio h2{margin:0 0 10px}
+.meio svg{height:220px}
+.meta{margin-bottom:14px}.par2{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+:root[data-tema="escuro"]{--fundo:#0b0d10;--papel:#050506;--linha:#20242c}
+:root[data-tema="escuro"] .c{background:#0f1217}
+@media(max-width:1000px){.meio{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}}
+@media(max-width:750px){.c,.kpi .c{padding:12px}.meio svg{height:150px}}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}.filtros label{font-size:.8rem;color:var(--suave)}.filtros input,.filtros select{width:160px}
+.nav-mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.nav-mes h2{margin:0}.nav-mes button{font-size:1.3rem;padding:2px 14px}
+@media(max-width:750px){.filtros label{flex:1 1 40%}.filtros input,.filtros select{width:100%}}
+#trades{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cartao-t{padding:12px!important;gap:8px}.cartao-t .v{font-size:1.3rem}
+.capa{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:150px;flex:none;padding:0;overflow:hidden;border-color:var(--linha);background:var(--papel)}
+.capa img{width:100%;height:100%;object-fit:cover}.capa .mais{position:absolute;right:8px;bottom:8px;background:#000b;color:#fff;border-radius:99px;padding:2px 9px;font-size:.8rem}
+.cartao-t .l{margin-top:auto}.cartao-t .l button{flex:1;min-height:36px;padding:6px}
+#v-diario>.bloco{margin-bottom:8px}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+#lembrete{border-color:var(--azul)}
+/* acabamento */
+main{padding:22px 26px}header{position:sticky;top:0;z-index:5;background:var(--papel);padding:12px 0}
+section{animation:entrar .25s ease}@keyframes entrar{from{opacity:0;transform:translateY(6px)}}
+.c,dialog{border-radius:14px}.c{border-color:var(--linha)}
+nav a{transition:background .15s,padding .15s}nav a:not(.ativo):hover{background:var(--linha);padding-left:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px #1d5fd62e}
+button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+#novo-trade,#nova{margin-bottom:14px}
+input[type=file]{padding:8px}.zona input{margin-top:8px}
+#v-copia .c{gap:12px;align-items:flex-start}#v-copia input{width:100%}
+#lista .c,#detalhes .c{border-top:3px solid var(--azul)}
+@media(max-width:750px){
+main{padding:8px 10px 24px;width:100%;overflow-x:hidden}
+header{gap:8px;margin-bottom:10px}header>.l{width:100%}
+h1{font-size:1.25rem}
+header select,.so-dash,.so-dash select{width:100%;max-width:none}.so-dash button{flex:1}
+.so-dash #unidade{flex:0 0 72px}
+.g{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr;gap:8px}
+.kpi .c{flex-direction:column;align-items:flex-start}.kpi .anel{display:none}
+dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:14px 12px calc(20px + env(safe-area-inset-bottom,0px))}
+dialog .l>button{flex:1}
+#trades{grid-template-columns:1fr}.capa{height:180px}
+#novo-trade,#nova{width:100%}
+.filtros{display:grid;grid-template-columns:1fr 1fr}.filtros>*{min-width:0}
+}
+/* clássico */
+:root[data-tema="claro"]{--fundo:#fff;--papel:#f5f4f0;--texto:#14213d;--suave:#5f6675;--linha:#ddd9d0;--azul:#1b4a94;--verde:#1b6e45;--erro:#a52a2a}
+:root[data-tema="escuro"]{--fundo:#0f1522;--papel:#0a0f1a;--texto:#ece9e1;--suave:#9aa3b5;--linha:#263047;--azul:#7ea6e8;--verde:#4fc388;--erro:#e98080}
+:root[data-tema="escuro"] .c{background:#0f1522}
+h1,h2,.logo,#mes,#s-titulo{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+h1{font-size:1.8rem}h2,#mes,#s-titulo{font-size:1.05rem;text-transform:none;letter-spacing:0;color:var(--texto)}
+.v,.mono,td,.cal{font-family:"Segoe UI",Roboto,sans-serif}
+.c,.kpi .c,dialog{border-radius:6px}button,input,select,textarea,.cal>*,figure img{border-radius:4px}.selo{border-radius:3px}
+.kpi .c{border-top:3px solid var(--azul)}
+#lista .c,#detalhes .c{border-top-width:2px}
+button:hover{transform:none;background-color:var(--papel)}.cheio:hover,.seg .on:hover{background-color:var(--azul);filter:brightness(1.12)}
+.c:hover,.kpi .c:hover,.trade:hover,.cal [role=button]:hover{transform:none}
+nav{background:#14213d;border-right:0}nav a,nav .logo,nav .logo b{color:#f3f1ea}
+.logo{border-bottom:1px solid #ffffff30;padding-bottom:12px}
+nav a{border-radius:0;border-left:3px solid transparent}nav a.ativo{background:#ffffff14;border-left-color:#4fc388;color:#fff}
+nav a:not(.ativo):hover{background:#ffffff0d}nav button{color:#f3f1ea;border-color:#ffffff50}nav button:hover{background:#ffffff14}
+header{border-bottom:1px solid var(--linha)}
+.sub{margin:0 0 16px;color:var(--suave);font-style:italic;font-family:Georgia,serif}
+section>h2,#v-contas>h2{border-bottom:1px solid var(--linha);padding-bottom:6px;margin-top:28px}
+#r-lista .par2{align-items:center;border-bottom:1px solid var(--linha);padding:8px 0}
+#v-forecast .c>.g .c{border-width:0 0 0 2px;border-radius:0;padding:6px 12px}#v-forecast .c>.g .v{font-size:1.25rem}
+#v-forecast textarea{margin:0;resize:vertical}
+.abas-f{margin:0 0 12px}
+.tg{background:#0e1621;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tg-topo{color:#fff;font-weight:700;border-bottom:1px solid #ffffff20;padding-bottom:8px}
+#fc-feed{display:flex;flex-direction:column;gap:10px}
+.tg-dia{align-self:center;background:#ffffff18;color:#dbe7f5;border-radius:99px;padding:2px 14px;font-size:.8rem}
+.tg-msg{background:#2b5278;color:#fff;border-radius:14px 14px 4px 14px;padding:12px 14px;max-width:560px;width:100%;align-self:flex-end;overflow-wrap:anywhere;white-space:pre-wrap}
+.tg-msg p{margin:10px 0 2px}.tg-msg a{color:#8fd0ff}.tg-msg .prints{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tg-msg button{color:#cfe6ff;border-color:#ffffff40;min-height:34px;padding:4px 12px}.tg-msg button:hover{background:#ffffff18}
+#fc-janela{width:min(760px,96vw)}#fc-janela textarea{margin-bottom:8px}
+.tg{max-width:620px}.tg-msg{max-width:440px;padding:8px 10px;font-size:.85rem}.tg-msg p{margin:6px 0 1px}
+.tg-msg .cab{display:block;width:100%;text-align:left;border:0;padding:4px;color:#fff;font-size:.9rem}
+.tg-msg em{color:#cfe0f3}.tg-msg .prints{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}.tg-msg figure img{height:62px}
+#fc-janela label input+input{margin-top:5px;font-size:14px;padding:7px 10px}
+#d-regras{width:min(680px,96vw)}
+</style></head><body>
+<nav><span class="logo">W.<b>er1fx</b></span><a href="#dashboard">Dashboard</a><a href="#contas">Contas</a><a href="#diario">Diário</a><a href="https://er1nelson.github.io/Sistema/">Finanças</a><a href="#forecast">Forecast</a><a href="#copia">Cópia de segurança</a><button id="tema"></button></nav>
+<div id="fundo"></div>
+<dialog id="dia-janela" aria-label="Trades do dia"></dialog>
+<main>
+<header><div class="topo"><button id="menu" aria-label="Mostrar ou ocultar o menu">☰</button><h1 id="titulo"></h1></div><div class="l"><select id="seletor" aria-label="Conta"></select><span class="so-dash"><select id="unidade" aria-label="Ver em $, % ou R"><option>$</option><option>%</option><option>R</option></select><button class="cheio" id="ver-contas">Ver contas</button><button id="ver-stats">Análise e estatísticas</button></span></div></header>
+<div class="filtros" id="filtros">
+<label>Ativo<select id="f-ativo"></select></label>
+<label>De<input type="date" id="f-de"></label>
+<label>Até<input type="date" id="f-ate"></label>
+<button id="f-limpar">Limpar filtros</button>
+</div>
+<p id="aviso" class="n" aria-live="polite"></p>
+<section id="v-dashboard"><p class="sub">O resumo das tuas contas e do teu desempenho.</p>
+<dialog id="d-contas" aria-label="Detalhes das contas">
+<div class="l"><button id="d-fechar">✕ Fechar</button></div>
+<div class="c bloco"><h2>Contas</h2><div class="rolar"><table><thead><tr><th>Conta</th><th>Fase</th><th>Saldo</th><th>Lucro / perda</th><th>Meta</th><th>Margem de perda</th><th>Estado</th></tr></thead><tbody id="tabela"></tbody></table></div></div>
+<div class="g bloco" id="detalhes"></div>
+</dialog>
+<p id="lembrete" class="c" hidden>Está na hora de guardar uma cópia. <a href="#copia">Exportar agora</a></p>
+<div id="avisos"></div>
+<div class="g kpi" id="resumo"></div>
+<div class="meio"><div class="c"><h2>Curva de capital</h2><div id="curva"></div></div><div class="c"><h2>Metas das contas</h2><div id="metas"></div></div></div>
+<div class="c bloco" id="cartao-cal"><div class="nav-mes"><button id="m-ant" aria-label="Mês anterior">‹</button><h2 id="mes"></h2><button id="m-seg" aria-label="Mês seguinte">›</button></div><div class="cal" id="cal"></div></div>
+<dialog id="stats" aria-label="Análise e estatísticas">
+<div class="abas"><button data-aba="geral">Resumo</button><button data-aba="ins">Análise</button><button data-aba="per">Períodos</button><button data-aba="cat">Categorias</button><button id="stats-fechar">✕ Fechar</button></div>
+<div data-t="geral"><div class="pro" id="pro"></div></div>
+<div data-t="ins"><div class="g" id="frases"></div></div>
+<div data-t="per"><div class="g" id="periodos"></div></div>
+<div data-t="cat"><div class="g" id="grupos"></div></div>
+</dialog>
+</section>
+<section id="v-contas"><p class="sub">Capital próprio e mesas proprietárias num só lugar.</p>
+<button class="cheio" id="nova">+ Nova conta</button>
+<dialog id="janela" aria-labelledby="j-titulo">
+<h2 id="j-titulo">Nova conta</h2>
+<div class="tipos"><button type="button" data-tipo="propria">Capital próprio<small>O meu dinheiro</small></button><button type="button" data-tipo="prop">Prop firm<small>Desafio ou funded</small></button></div>
+<input type="hidden" id="tipo" value="propria">
+<div class="g"><label>Nome da conta<input id="nome" placeholder="Ex.: Conta principal"></label><label>Capital ($)<input id="capital" inputmode="decimal" class="num" placeholder="10,000"></label></div>
+<div id="prop" class="g">
+<label>Mesa<input id="firma" placeholder="Nome da firma"></label>
+<label>Fase<select id="fase"><option value="1">Fase 1</option><option value="2">Fase 2</option><option value="f">Funded</option></select></label>
+<label>Meta fase 1 (%)<input id="meta1" inputmode="decimal" class="num" placeholder="8"></label><label>Meta fase 2 (%)<input id="meta2" inputmode="decimal" class="num" placeholder="5"></label><label>Perda diária (%)<input id="dia" inputmode="decimal" class="num" placeholder="0"></label><label>Perda total (%)<input id="total" inputmode="decimal" class="num" placeholder="0"></label>
+</div>
+<details id="mais"><summary>Mais detalhes (opcional)</summary><div class="g">
+<label>Resultado anterior ($)<input id="inicial" inputmode="decimal" class="num" placeholder="0"></label>
+<div class="g so-prop"><label>Taxa paga ($)<input id="taxa" inputmode="decimal" class="num" placeholder="0"></label><label>Levantado ($)<input id="levantado" inputmode="decimal" class="num" placeholder="0"></label><label>Estado<select id="estado"><option>Ativa</option><option>Aprovada</option><option>Perdida</option></select></label></div>
+</div></details>
+<p id="msg" class="n" aria-live="polite"></p>
+<div class="l"><button class="cheio" id="guardar">Guardar conta</button><button id="cancelar">Cancelar</button></div>
+</dialog>
+<dialog id="gerir" aria-label="Gerir conta">
+<div id="g-info"></div>
+<div class="l"><button class="cheio" id="g-trade">+ Adicionar trade nesta conta</button><button id="g-fase">Passar à fase seguinte</button><button id="g-fechar">Fechar</button></div>
+<div id="g-hist" hidden></div>
+</dialog>
+<h2>As tuas contas</h2><div class="g" id="lista"></div>
+</section>
+<section id="v-diario"><p class="sub">Cada trade com o seu racional e as suas imagens.</p>
+<div class="l"><button class="cheio" id="novo-trade">+ Adicionar trade</button><button id="ver-regras">As minhas regras</button></div>
+<dialog id="d-regras" aria-label="As minhas regras"><div class="l"><button id="regras-fechar">✕ Fechar</button></div>
+<div class="c bloco"><h2>As minhas regras</h2><div id="r-lista"></div><div class="l"><input id="r-nova" placeholder="Ex.: Esperei a confirmação" aria-label="Nova regra"><button class="cheio" id="r-add">Juntar regra</button></div></div>
+<h2>Regras cumpridas contra não cumpridas</h2><div class="g" id="r-stats"></div>
+</dialog>
+<h2>Trades</h2><div class="g" id="trades"></div>
+<dialog id="t-janela" aria-label="Trade">
+<h2>Trade</h2>
+<div class="rapido"><div class="seg" data-de="t-tipo"></div><div class="seg" data-de="t-dir"></div></div>
+<div class="g">
+<label>Conta<select id="t-conta"></select></label><label>Data<input type="date" id="t-data"></label><label>Ativo ou par<input id="t-par"></label><label hidden>Direção<select id="t-dir"><option>Compra</option><option>Venda</option></select></label><label hidden>Resultado<select id="t-tipo"><option value="1">Take</option><option value="-1">Loss</option><option value="0">Breakeven</option></select></label><label>Valor ($)<input id="t-valor" class="num" inputmode="decimal" placeholder="0"></label><label>R<input id="t-r" inputmode="decimal" placeholder="0"></label><label>Estratégia<input id="t-estrategia"></label><label>Sessão<select id="t-sessao"><option>Londres</option><option>Nova Iorque</option><option>Ásia</option><option>Outra</option></select></label><label>Emoção<select id="t-emocao"><option>Calmo</option><option>Confiante</option><option>Ansioso</option><option>Com medo</option><option>Ganancioso</option><option>Frustrado</option></select></label>
+</div>
+<h2>Antes de entrar</h2><div class="l" id="t-regras"></div>
+<h2>Análise</h2><div><label>Racional da entrada<textarea id="t-racional" rows="2"></textarea></label><label>Porque deu take ou loss<textarea id="t-motivo" rows="2"></textarea></label><p><strong>Erros</strong></p><div class="l" id="t-erros"></div><div class="l"><input id="novo-erro" placeholder="Outro erro" aria-label="Novo erro"><button id="add-erro">Juntar à lista</button></div><label>O que aprendi<textarea id="t-licao" rows="2"></textarea></label></div>
+<h2>Prints</h2><div><label class="zona" id="zona">Arrasta, cola ou toca para escolher as prints<input type="file" id="t-ficheiros" accept="image/*" multiple></label><div class="prints" id="t-prints"></div></div>
+<p id="t-msg" class="n" aria-live="polite"></p>
+<div class="l"><button class="cheio" id="t-guardar">Guardar trade</button><button id="t-fechar">Cancelar</button></div>
+</dialog>
+<dialog id="ver"><img id="ver-img" alt="Print ampliada"><button id="ver-fechar">Fechar</button></dialog>
+</section>
+<section id="v-forecast">
+<div><div class="tg"><div id="fc-stats" class="tg-topo"></div><div id="fc-feed"></div><button class="cheio" id="fc-novo">✎ Novo forecast</button></div></div>
+<dialog id="fc-janela" aria-label="Forecast do dia">
+<div class="g"><label>Data<input type="date" id="fc-data"></label><label>Ativo<input id="fc-ativo" placeholder="XAUUSD"></label><label>Viés<select id="fc-vies"><option>Bullish</option><option>Bearish</option><option>Neutro</option></select></label></div>
+<h2>Leitura de contexto (HTF)</h2><div class="g"><label>Mensal<input type="url" id="fc-mensal" placeholder="https://..."><input id="fc-c-mensal" placeholder="Comentário" aria-label="Comentário Mensal"></label><label>Semanal<input type="url" id="fc-semanal" placeholder="https://..."><input id="fc-c-semanal" placeholder="Comentário" aria-label="Comentário Semanal"></label><label>Diário<input type="url" id="fc-diario" placeholder="https://..."><input id="fc-c-diario" placeholder="Comentário" aria-label="Comentário Diário"></label></div><h2>Leitura de contexto (MTF)</h2><div class="g"><label>4H<input type="url" id="fc-h4" placeholder="https://..."><input id="fc-c-h4" placeholder="Comentário" aria-label="Comentário 4H"></label><label>1H<input type="url" id="fc-h1" placeholder="https://..."><input id="fc-c-h1" placeholder="Comentário" aria-label="Comentário 1H"></label></div><h2>Leitura de contexto (LTF)</h2><div class="g"><label>15m<input type="url" id="fc-m15" placeholder="https://..."><input id="fc-c-m15" placeholder="Comentário" aria-label="Comentário 15m"></label><label>5m<input type="url" id="fc-m5" placeholder="https://..."><input id="fc-c-m5" placeholder="Comentário" aria-label="Comentário 5m"></label></div>
+<h2>Resultado</h2>
+<label>O forecast<select id="fc-resultado"><option value="pendente">Pendente</option><option value="certo">Aconteceu</option><option value="errado">Falhou</option><option value="nao">Não ativou</option></select></label>
+<label>Trades executados (um por linha: link e comentário)<textarea id="fc-trades" rows="3"></textarea></label>
+<label>Narrativa: o que o preço fez<textarea id="fc-narrativa" rows="3"></textarea></label>
+<h2>Depois do mercado</h2><div class="g"><label>D<input type="url" id="fc-pd" placeholder="https://..."><input id="fc-c-pd" placeholder="Comentário" aria-label="Comentário D"></label><label>4H<input type="url" id="fc-ph4" placeholder="https://..."><input id="fc-c-ph4" placeholder="Comentário" aria-label="Comentário 4H"></label><label>1H<input type="url" id="fc-ph1" placeholder="https://..."><input id="fc-c-ph1" placeholder="Comentário" aria-label="Comentário 1H"></label><label>15m<input type="url" id="fc-pm15" placeholder="https://..."><input id="fc-c-pm15" placeholder="Comentário" aria-label="Comentário 15m"></label><label>5m<input type="url" id="fc-pm5" placeholder="https://..."><input id="fc-c-pm5" placeholder="Comentário" aria-label="Comentário 5m"></label></div>
+<label class="zona">Prints (opcional): escolhe ou cola<input type="file" id="fc-ficheiros" accept="image/*" multiple></label><div class="prints" id="fc-prints"></div>
+<p id="fc-msg" class="n" aria-live="polite"></p>
+<div class="l"><button class="cheio" id="fc-guardar">Publicar</button><button id="fc-fechar">Cancelar</button></div>
+</dialog>
+</section>
+<section id="v-copia"><p class="sub">Guarda e recupera os teus dados.</p><div class="g">
+<div class="c"><h2>Exportar</h2><span>Um ficheiro com contas, trades e prints.</span><button class="cheio" id="exportar">Exportar cópia</button></div>
+<div class="c"><h2>Importar</h2><span>Substitui todos os dados deste aparelho.</span><input type="file" id="importar" accept=".json,application/json" aria-label="Ficheiro da cópia"><button id="confirmar" hidden>Substituir os dados</button></div>
+</div><p id="c-estado" aria-live="polite"></p></section>
+
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const NUM=["capital","inicial","meta1","meta2","dia","total","taxa","levantado"], TXT=["tipo","nome","firma","fase","estado"];
+let contas=[], trades=[], edit=null, db=null;
+const dec=t=>{t=String(t).trim().replace("−","-");return Number(/,\d{3}(\D|$)/.test(t)?t.replace(/,/g,""):t.replace(",","."));};
+const usd=v=>(v<0?"−$":"$")+Math.abs(v).toLocaleString("en-US",{maximumFractionDigits:2});
+function el(tag,texto,classe){const e=document.createElement(tag);if(texto!==undefined)e.textContent=texto;if(classe)e.className=classe;return e;}
+function cx(nome,valor,classe){const c=el("div",undefined,"c");c.append(el("span",nome,"s"),el("span",valor,"v "+(classe||"")));return c;}
+
+function abrir(){
+  const falha=()=>{db=null;$("aviso").textContent="O navegador não deixa guardar. Os dados perdem-se ao fechar.";};
+  try{
+    const p=indexedDB.open("werfx-trading-v2",1);
+    p.onupgradeneeded=()=>p.result.createObjectStore("s");
+    p.onerror=falha;
+    p.onsuccess=()=>{const t=p.result.transaction("s"),o=t.objectStore("s"),r=["contas","trades","notas","erros","regras","revisoes","forecasts"].map(k=>o.get(k));
+      t.oncomplete=()=>{db=p.result;contas=(r[0].result||[]).map(preparar);trades=r[1].result||[];notas=r[2].result||{};erros=r[3].result||erros;regras=r[4].result||[];revisoes=r[5].result||{};forecasts=r[6].result||[];converter();mostrar();};t.onerror=falha;};
+  }catch(e){falha();}
+}
+function gravar(){
+  if(!db)return;
+  const t=db.transaction("s","readwrite");const o=t.objectStore("s");o.put(contas,"contas");o.put(trades,"trades");o.put(notas,"notas");o.put(erros,"erros");o.put(regras,"regras");o.put(revisoes,"revisoes");o.put(forecasts,"forecasts");
+  t.onabort=()=>$("aviso").textContent="Não foi possível guardar.";
+}
+const daFase=k=>[...k.historico,...trades.filter(t=>t.conta===k.id)].filter(h=>k.tipo!=="prop"||h.fase===k.fase);
+const res=k=>(k.tipo!=="prop"||k.fase===k.faseInicial?k.inicial:0)+daFase(k).reduce((t,h)=>t+h.valor,0);
+const preparar=k=>{k.id=k.id||Date.now()+Math.random();k.historico=k.historico||[];k.faseInicial=k.faseInicial||k.fase;return k;};
+let aGerir=null;
+function gerir(){
+  const k=aGerir,info=$("g-info");
+  let v=k.tipo!=="prop"||k.fase===k.faseInicial?k.inicial:0;
+  const curva=[v];[...daFase(k)].sort((a,b)=>a.data.localeCompare(b.data)).forEach(h=>curva.push(v+=h.valor));
+  info.replaceChildren(cartao(k));
+  if(curva.length>1){
+    const max=Math.max(...curva,0),min=Math.min(...curva,0),g=document.createElement("div");
+    g.innerHTML='<svg viewBox="0 0 600 140" width="100%" role="img" aria-label="Progresso da conta"><polyline fill="none" stroke="var(--azul)" stroke-width="3" points="'+curva.map((y,i)=>(5+i*590/(curva.length-1))+","+(130-(y-min)/(max-min||1)*120)).join(" ")+'"/></svg>';
+    info.append(g);
+  }
+  $("g-fase").hidden=k.tipo!=="prop"||k.fase==="f";
+}
+function abrirGestao(k){
+  aGerir=k;$("g-fase").textContent="Passar à fase seguinte";
+  gerir();$("gerir").showModal();
+}
+$("g-trade").onclick=()=>{$("gerir").close();abrirTrade();$("t-conta").value=aGerir.id;};
+$("g-fechar").onclick=()=>$("gerir").close();
+$("g-fase").onclick=()=>{
+  if($("g-fase").textContent!=="Confirmar nova fase"){$("g-fase").textContent="Confirmar nova fase";return;}
+  aGerir.fase=aGerir.fase==="1"?"2":"f";$("g-fase").textContent="Passar à fase seguinte";gravar();mostrar();gerir();
+};
+function cartao(k){
+  const c=el("div",undefined,"c"), prop=k.tipo==="prop";
+  c.append(el("strong",k.nome),el("span",prop?(k.firma||"Prop firm")+" · "+(k.fase==="f"?"Funded":"Fase "+k.fase)+" · "+k.estado:"Capital próprio","s"),
+    el("span",usd(k.capital+res(k)),"v"),el("span",(res(k)>0?"+":"")+usd(res(k)),res(k)<0?"n":"p"));
+  if(!prop)return c;
+  const meta=k.fase==="f"?0:k.capital*(k.fase==="1"?k.meta1:k.meta2)/100;
+  if(meta){
+    const parte=Math.max(0,Math.min(100,Math.floor(res(k)/meta*100)));
+    const b=el("div",undefined,"barra"),i=el("i");i.style.width=parte+"%";b.append(i);
+    c.append(el("span","Meta "+usd(meta)+" · "+parte+"% · "+(res(k)>=meta?"atingida":"faltam "+usd(meta-res(k)))),b);
+  }
+  if(k.total){const resta=k.capital*k.total/100+Math.min(0,res(k));
+    c.append(el("span",resta>0?"Margem até à perda total: "+usd(resta):"Limite de perda total atingido",resta>k.capital*k.total/400?"s":"n"));}
+  if(k.dia)c.append(el("span","Perda diária máxima: "+usd(k.capital*k.dia/100),"s"));
+  return c;
+}
+function mostrar(){
+  const antes=$("seletor").value;
+  $("seletor").replaceChildren(new Option("Todas as contas",""),...contas.map((k,i)=>new Option(k.nome,i)));
+  if(contas[antes])$("seletor").value=antes;
+  const s=$("seletor").value, l=s===""?contas:[contas[s]], soma=f=>l.reduce((t,k)=>t+f(k),0);
+  ativos();
+  semana();
+  feed();
+  lembrar();
+  painel(l,soma);
+  diario();
+  $("lista").replaceChildren(...contas.map(k=>{
+    const c=cartao(k),b=el("div",undefined,"l"),ge=el("button","Gerir e atualizar","cheio"),ed=el("button","Editar dados"),ap=el("button","Apagar");
+    ge.onclick=()=>abrirGestao(k);
+    ed.onclick=()=>{edit=k;[...TXT,...NUM].forEach(x=>$(x).value=NUM.includes(x)?formatar(k[x]):k[x]);$("j-titulo").textContent="Corrigir conta";$("mais").open=true;campos();$("janela").showModal();};
+    ap.onclick=()=>{if(ap.textContent==="Apagar"){ap.textContent="Apagar conta e trades?";return;}contas=contas.filter(x=>x!==k);trades=trades.filter(t=>t.conta!==k.id);$("seletor").value="";limpar();gravar();mostrar();};
+    b.append(ge,ed,ap);c.append(b);return c;}));
+  if(!contas.length)$("lista").textContent="Ainda não há contas.";
+}
+function kpi(nome,valor,classe,pct){
+  const c=el("div",undefined,"c"),t=el("div");t.append(el("span",nome,"s"),el("span",valor,"v "+(classe||"")));c.append(t);
+  if(pct!==undefined){const a=el("div",undefined,"anel");a.style.setProperty("--p",pct);c.append(a);}
+  return c;
+}
+function painel(l,soma){
+  const ids=l.map(k=>k.id), t=filtrar(trades.filter(x=>ids.includes(x.conta)));
+  const g=t.filter(x=>x.valor>0),p=t.filter(x=>x.valor<0),tot=a=>a.reduce((n,x)=>n+x.valor,0);
+  const liquido=filtrado()?somaV(t):soma(res), acerto=g.length+p.length?Math.round(g.length/(g.length+p.length)*100):0;
+  const pf=p.length?tot(g)/-tot(p):0;
+  $("resumo").replaceChildren(
+    kpi("Saldo total",usd(soma(k=>k.capital+res(k)))),
+    kpi("Lucro líquido",$("unidade").value==="$"?usd(liquido):medir(t),liquido<0?"n":"p"),
+    
+    kpi("Taxa de acerto",t.length?acerto+"%":"—","",acerto),
+    kpi("Profit factor",pf?pf.toFixed(2):"—","",Math.min(100,pf*33)));
+  const com=l.filter(k=>k.tipo==="prop"&&k.fase!=="f"&&(k.fase==="1"?k.meta1:k.meta2)>0);
+  $("metas").replaceChildren(...com.map(k=>{
+    const meta=k.capital*(k.fase==="1"?k.meta1:k.meta2)/100,parte=Math.max(0,Math.min(100,Math.floor(res(k)/meta*100)));
+    const d=el("div",undefined,"meta"),topo=el("div",undefined,"par2"),b=el("div",undefined,"barra"),i=el("i");i.style.width=parte+"%";b.append(i);
+    topo.append(el("strong",k.nome+" · Fase "+k.fase),el("strong",parte+"%"));
+    d.append(topo,b,el("small",res(k)>=meta?"Meta atingida":"Faltam "+usd(meta-res(k))+" para a meta de "+usd(meta),"s"));return d;}));
+  if(!com.length)$("metas").append(el("span","Sem metas ativas. Define-as nas contas prop.","s"));
+  calendario(t);curva(t);analisar(l,t);profissional(l,t);
+  $("tabela").replaceChildren(...l.map(linha));
+  $("detalhes").replaceChildren(...l.map(k=>{
+    const c=cartao(k),x=trades.filter(t=>t.conta===k.id),a=acertoDe(x),info=[["Capital inicial",usd(k.capital)],["Trades",x.length],["Taxa de acerto",a===null?"—":a+"%"]];
+    if(k.tipo==="prop")info.push(["Meta fase 1",k.meta1+"%"],["Meta fase 2",k.meta2+"%"],["Perda diária",k.dia+"%"],["Perda total",k.total+"%"],["Taxa paga",usd(k.taxa)],["Levantado",usd(k.levantado)]);
+    info.forEach(([n,v])=>{const d=el("div");d.append(el("span",n+": ","s"),el("strong",String(v)));c.append(d);});
+    return c;}));
+  if(!l.length){const tr=el("tr"),td=el("td","Ainda não há contas.","s");td.colSpan=7;tr.append(td);$("tabela").append(tr);}
+}
+function linha(k){
+  const tr=el("tr"),prop=k.tipo==="prop";
+  const td=(...x)=>{const c=el("td");c.append(...x);tr.append(c);return c;};
+  td(el("strong",k.nome),el("small",prop?k.firma||"Prop firm":"Capital próprio","s"));
+  td(el("span",prop?(k.fase==="f"?"Funded":"Fase "+k.fase):"Pessoal","selo"));
+  td(usd(k.capital+res(k)));
+  td(el("span",(res(k)>0?"+":"")+usd(res(k)),res(k)<0?"n":"p"));
+  const meta=!prop||k.fase==="f"?0:k.capital*(k.fase==="1"?k.meta1:k.meta2)/100;
+  if(meta){
+    const parte=Math.max(0,Math.min(100,Math.floor(res(k)/meta*100)));
+    const b=el("div",undefined,"barra"),i=el("i");i.style.width=parte+"%";b.append(i);
+    td(el("small",parte+"% de "+usd(meta)),b);
+  }else td("—");
+  td(prop&&k.total?usd(Math.max(0,k.capital*k.total/100+Math.min(0,res(k)))):"—");
+  td(el("span",prop?k.estado:"Ativa","selo "+(prop&&k.estado==="Perdida"?"n":"p")));
+  return tr;
+}
+function curva(t){
+  let v=0;const y=[0,...[...t].sort((a,b)=>a.data.localeCompare(b.data)).map(x=>v+=x.valor)];
+  if(y.length<2){$("curva").textContent="A curva aparece com o primeiro trade.";return;}
+  const max=Math.max(...y),min=Math.min(...y),py=a=>150-(a-min)/(max-min||1)*135,pts=y.map((a,i)=>(i*800/(y.length-1))+","+py(a)).join(" ");
+  $("curva").innerHTML='<svg viewBox="0 0 800 160" preserveAspectRatio="none" width="100%" role="img" aria-label="Curva de capital"><polygon points="0,160 '+pts+' 800,160" fill="var(--azul)" opacity=".15"/><polyline points="'+pts+'" fill="none" stroke="var(--azul)" stroke-width="3"/></svg>';
+}
+function calendario(t){
+  const hoje=mesVisto,a=hoje.getFullYear(),m=hoje.getMonth();
+  $("mes").textContent=hoje.toLocaleDateString("pt-PT",{month:"long",year:"numeric"});
+  const itens=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(d=>el("b",d,"s"));itens.push(el("b","Semana","s h-semana"));
+  const inicio=(new Date(a,m,1).getDay()+6)%7,dias=new Date(a,m+1,0).getDate();
+  let semana=0,n=0;
+  for(let i=0;i<Math.ceil((inicio+dias)/7)*7;i++){
+    const d=i-inicio+1;
+    if(d<1||d>dias)itens.push(el("div","","vazio"));
+    else{
+      const x=t.filter(y=>y.data===a+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")),v=x.reduce((q,y)=>q+y.valor,0);
+      const c=el("div",d,v>0?"ganho":v<0?"perda":"");
+      if(x.length){const data=a+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");c.tabIndex=0;c.setAttribute("role","button");c.onclick=()=>verDia(data,x);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();verDia(data,x);}};c.append(el("div",usd(v)),el("small",x.length+" registo(s)"));semana+=v;n++;}
+      itens.push(c);
+    }
+    if(i%7===6){const r=el("div",undefined,"semana");r.append(el("span","Semana "+(i+1)/7,"s"),el("div",usd(semana)),el("small",n+" dia(s)"));itens.push(r);semana=0;n=0;}
+  }
+  $("cal").replaceChildren(...itens);
+}
+let notas={}, erros=["Entrei cedo","Mexi no stop","Sem confirmação","Risco alto","Vingança"], eTrade=null, prints=[], marcados=[];
+const agora=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const TT=["data","par","dir","estrategia","sessao","emocao","racional","motivo","licao"];
+function grelha(lista,apagar){
+  return lista.map((src,n)=>{const f=el("figure"),i=el("img");i.src=src;i.alt="Print "+(n+1);
+    i.onclick=()=>{$("ver-img").src=src;$("ver").showModal();};f.append(i,el("figcaption",n+1));
+    if(apagar){const b=el("button","✕");b.setAttribute("aria-label","Apagar print "+(n+1));b.onclick=e=>{e.preventDefault();apagar(n);};f.append(b);}
+    return f;});
+}
+function verPrints(){$("t-prints").replaceChildren(...grelha(prints,n=>{prints.splice(n,1);verPrints();}));}
+function verErros(){$("t-erros").replaceChildren(...erros.map(x=>{const b=el("button",x,marcados.includes(x)?"cheio":"");b.setAttribute("aria-pressed",marcados.includes(x));
+  b.onclick=()=>{marcados=marcados.includes(x)?marcados.filter(y=>y!==x):[...marcados,x];verErros();};
+  return b;}));}
+function segmentos(){
+  document.querySelectorAll(".seg").forEach(d=>{const sel=$(d.dataset.de);
+    d.replaceChildren(...[...sel.options].map(o=>{const b=el("button",o.text,sel.value===o.value?"on v"+o.value:"");b.type="button";b.setAttribute("aria-pressed",sel.value===o.value);b.onclick=()=>{sel.value=o.value;segmentos();};return b;}));});
+}
+function abrirTrade(t){
+  if(!contas.length){$("aviso").textContent="Cria primeiro uma conta.";return;}
+  eTrade=t||null;
+  $("t-conta").replaceChildren(...contas.map(k=>new Option(k.nome,k.id)));
+  if(t)$("t-conta").value=t.conta;else if($("seletor").value!=="")$("t-conta").value=contas[$("seletor").value].id;
+  const vazio={data:agora(),par:"",dir:"Compra",estrategia:"",sessao:"Londres",emocao:"Calmo",racional:"",motivo:"",licao:""};
+  TT.forEach(x=>$("t-"+x).value=(t||vazio)[x]);
+  $("t-tipo").value=t?Math.sign(t.valor):1;$("t-valor").value=t?formatar(Math.abs(t.valor)):"";$("t-r").value=t?Math.abs(t.r):"";
+  prints=t?[...t.prints]:[];marcados=t?[...t.erros]:[];cumpridas=t?[...(t.regras||[])]:[];verRegras();$("t-msg").textContent="";
+  verPrints();verErros();segmentos();$("t-janela").showModal();
+}
+function reduzir(f){return new Promise((ok,erro)=>{const i=new Image(),u=URL.createObjectURL(f);
+  i.onload=()=>{const q=Math.min(1,1600/i.width),c=el("canvas");c.width=i.width*q;c.height=i.height*q;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.82));};
+  i.onerror=erro;i.src=u;});}
+async function juntar(ficheiros){
+  for(const f of [...ficheiros].filter(f=>f.type.startsWith("image/"))){try{prints.push(await reduzir(f));}catch(e){$("t-msg").textContent="Não consegui ler uma imagem.";}}
+  verPrints();
+}
+function diario(){
+  const s=$("seletor").value, l=filtrar(trades.filter(t=>s===""||t.conta===contas[s].id)).sort((a,b)=>b.data.localeCompare(a.data));
+  $("trades").replaceChildren(...l.map(t=>{
+    const c=el("article",undefined,"c cartao-t"),k=contas.find(k=>k.id===t.conta),cl=t.valor>0?"p":t.valor<0?"n":"";
+    const capa=el("button",undefined,"capa");capa.setAttribute("aria-label","Ver detalhes de "+t.par);
+    if(t.prints[0]){const i=el("img");i.src=t.prints[0];i.alt="";capa.append(i);}else capa.append(el("span","Sem print","s"));
+    if(t.prints.length>1)capa.append(el("b","+"+(t.prints.length-1),"mais"));
+    capa.onclick=()=>verDia(t.data,[t]);
+    const topo=el("div",undefined,"par2");topo.append(el("strong",t.par),el("span",t.dir,"selo "+(t.dir==="Compra"?"p":"n")));
+    const b=el("div",undefined,"l"),ed=el("button","Editar"),ap=el("button","Apagar");
+    ed.onclick=()=>abrirTrade(t);
+    ap.onclick=()=>{if(ap.textContent==="Apagar"){ap.textContent="Confirmar apagar";return;}trades=trades.filter(x=>x!==t);gravar();mostrar();};
+    b.append(ed,ap);
+    c.append(capa,topo,el("span",(t.valor>0?"+":"")+usd(t.valor)+" · "+t.r+"R","v "+cl),
+      el("small",t.data.split("-").reverse().join("/")+" · "+(k?k.nome:"")+" · "+t.sessao,"s"),b);
+    return c;}));
+  if(!l.length)$("trades").textContent="Ainda não há trades.";
+}
+$("novo-trade").onclick=()=>abrirTrade();
+$("t-fechar").onclick=()=>$("t-janela").close();
+$("ver-fechar").onclick=()=>$("ver").close();
+$("add-erro").onclick=()=>{const x=$("novo-erro").value.trim();if(!x)return;if(!erros.includes(x))erros.push(x);if(!marcados.includes(x))marcados.push(x);$("novo-erro").value="";gravar();verErros();};
+$("t-ficheiros").onchange=async()=>{await juntar($("t-ficheiros").files);$("t-ficheiros").value="";};
+$("zona").ondragover=e=>e.preventDefault();
+$("zona").ondrop=e=>{e.preventDefault();juntar(e.dataTransfer.files);};
+document.addEventListener("paste",e=>{if($("t-janela").open&&e.clipboardData.files.length){e.preventDefault();juntar(e.clipboardData.files);}});
+$("t-guardar").onclick=()=>{
+  const tipo=Number($("t-tipo").value),v=dec($("t-valor").value),r=dec($("t-r").value),k=contas.find(k=>k.id==$("t-conta").value),t={};
+  TT.forEach(x=>t[x]=$("t-"+x).value.trim());t.par=t.par.toUpperCase();
+  if(!t.data||!t.par||!Number.isFinite(v)||!Number.isFinite(r)||(tipo&&!v)){$("t-msg").textContent="Preenche a data, o ativo e o valor.";return;}
+  Object.assign(t,{conta:k.id,fase:eTrade&&eTrade.conta===k.id?eTrade.fase:k.fase,valor:Math.abs(v)*tipo,r:Math.abs(r)*tipo,erros:marcados,prints,regras:cumpridas.filter(x=>regras.includes(x)),regrasTotal:eTrade&&eTrade.regrasTotal!==undefined?eTrade.regrasTotal:regras.length});
+  trades=eTrade?trades.map(x=>x===eTrade?t:x):[...trades,t];
+  gravar();mostrar();$("t-janela").close();
+};
+function converter(){
+  let mudou=false;
+  contas.forEach(k=>{if(!k.historico.length)return;
+    k.historico.forEach(h=>trades.push({conta:k.id,fase:h.fase,data:h.data,par:"SEM ATIVO",dir:"Compra",valor:h.valor,r:0,estrategia:"",sessao:"Outra",emocao:"Calmo",racional:h.nota||"",motivo:"",licao:"",erros:[],prints:[]}));
+    k.historico=[];mudou=true;});
+  if(mudou)gravar();
+}
+function verDia(data,lista){
+  const total=lista.reduce((n,t)=>n+t.valor,0);
+  const topo=el("div",undefined,"l"),titulo=el("h2",data.split("-").reverse().join("/")+" · "+(total>0?"+":"")+usd(total),total>0?"p":total<0?"n":""),x=el("button","Fechar");
+  titulo.style.flex="1";x.onclick=()=>$("dia-janela").close();topo.append(titulo,x);
+  const partes=[topo];
+  if(notas[data])partes.push(el("p","Notas do dia: "+notas[data]));
+  lista.forEach(t=>{
+    const c=el("div",undefined,"c bloco trade "+(t.valor>0?"ganhou":t.valor<0?"perdeu":"")),k=contas.find(k=>k.id===t.conta);
+    c.append(el("strong",t.par+" · "+t.dir+" · "+(t.valor>0?"Take":t.valor<0?"Loss":"Breakeven")),el("span",usd(t.valor)+" ("+t.r+"R)","v "+(t.valor>0?"p":t.valor<0?"n":"")));
+    [["Conta",k?k.nome:""],["Estratégia",t.estrategia],["Sessão",t.sessao],["Emoção",t.emocao],["Racional",t.racional],["Porque deu este resultado",t.motivo],["Erros",t.erros.join(", ")],["Aprendi",t.licao]].forEach(([n,v])=>{if(v){const d=el("div");d.append(el("strong",n+": "),v);c.append(d);}});
+    const g=el("div",undefined,"prints medias");g.append(...grelha(t.prints));
+    const ed=el("button","Editar","cheio");ed.onclick=()=>{$("dia-janela").close();abrirTrade(t);};
+    c.append(g,ed);partes.push(c);
+  });
+  $("dia-janela").replaceChildren(...partes);$("dia-janela").showModal();
+}
+const somaV=a=>a.reduce((n,x)=>n+x.valor,0);
+function medir(t,dividir=1){
+  const u=$("unidade").value;
+  const v=t.reduce((n,x)=>{if(u==="R")return n+x.r;if(u==="%"){const k=contas.find(k=>k.id===x.conta);return n+(k?x.valor/k.capital*100:0);}return n+x.valor;},0)/dividir;
+  return u==="$"?usd(v):(v>0?"+":"")+v.toFixed(2)+(u==="R"?"R":"%");
+}
+const porData=t=>[...t].sort((a,b)=>a.data.localeCompare(b.data));
+function queda(t){let v=0,pico=0,q=0;porData(t).forEach(x=>{v+=x.valor;pico=Math.max(pico,v);q=Math.max(q,pico-v);});return q;}
+function sequencia(t){
+  const l=porData(t).filter(x=>x.valor);if(!l.length)return "—";
+  const ganho=l[l.length-1].valor>0;let n=0;
+  for(let i=l.length-1;i>=0&&(l[i].valor>0)===ganho;i--)n++;
+  return n+(ganho?" take":" loss")+(n>1?(ganho?"s":"es"):"");
+}
+const acertoDe=t=>{const d=t.filter(x=>x.valor);return d.length?Math.round(d.filter(x=>x.valor>0).length/d.length*100):null;};
+function agrupar(t,chaves){const m=new Map();t.forEach(x=>[].concat(chaves(x)).filter(Boolean).forEach(k=>{if(!m.has(k))m.set(k,[]);m.get(k).push(x);}));
+  return [...m].sort((a,b)=>somaV(b[1])-somaV(a[1]));}
+const nomeConta=x=>{const k=contas.find(k=>k.id===x.conta);return k?k.nome:"";};
+function analisar(l,t){
+  const hoje=agora(),avisos=[];
+  l.filter(k=>k.tipo==="prop"&&k.estado==="Ativa").forEach(k=>{
+    const doDia=somaV(trades.filter(x=>x.conta===k.id&&x.data===hoje&&x.fase===k.fase)),limDia=k.capital*k.dia/100;
+    if(limDia&&-doDia>=limDia*.7)avisos.push(k.nome+": perdeste "+usd(-doDia)+" hoje, de um limite diário de "+usd(limDia)+".");
+    const limTotal=k.capital*k.total/100,resta=limTotal+Math.min(0,res(k));
+    if(limTotal&&resta<=limTotal*.25)avisos.push(k.nome+": só restam "+usd(Math.max(0,resta))+" até à perda máxima.");
+  });
+  const o=porData(t);
+  if(o.length>=20){const antes=acertoDe(o.slice(-20,-10)),agoraA=acertoDe(o.slice(-10));
+    if(antes!==null&&agoraA!==null&&antes-agoraA>=15)avisos.push("A taxa de acerto caiu de "+antes+"% para "+agoraA+"% nos últimos 10 trades.");}
+  $("avisos").replaceChildren(...avisos.map(a=>el("div","⚠ "+a,"aviso-c")));
+
+  const frases=[];
+  const extremo=(rotulo,chaves,pior,texto)=>{const g=agrupar(t,chaves);if(!g.length)return;const [nome,lista]=pior?g[g.length-1]:g[0];const v=somaV(lista);if(pior?v<0:v>0)frases.push([rotulo,nome,v,texto+" "+usd(Math.abs(v))+" em "+lista.length+" trade(s)"]);};
+  if(t.length>=5){
+    extremo("Melhor ativo",x=>x.par==="SEM ATIVO"?"":x.par,false,"deu-te");
+    extremo("Melhor estratégia",x=>x.estrategia,false,"deu-te");
+    extremo("Sessão a rever",x=>x.sessao,true,"custou-te");
+    extremo("Emoção a vigiar",x=>x.emocao,true,"está ligada a uma perda de");
+    extremo("Erro mais caro",x=>x.valor<0?x.erros:[],true,"aparece em perdas de");
+    extremo("Melhor dia",x=>x.data.split("-").reverse().join("/"),false,"rendeu");
+    extremo("Pior dia",x=>x.data.split("-").reverse().join("/"),true,"custou");
+  }
+  $("frases").replaceChildren(...frases.map(([rotulo,nome,v,texto])=>{const d=el("div",undefined,"c");
+    d.append(el("span",rotulo,"s"),el("span",nome,"v "+(v>0?"p":"n")),el("span",texto,"s"));return d;}));
+  if(!frases.length)$("frases").textContent=t.length<5?"A recolher dados: "+t.length+" de 5 trades.":"Ainda não há padrões a destacar.";
+  else if(t.length<20)$("frases").append(el("small","Poucos trades: é um sinal, não uma conclusão.","s"));
+
+  const d=new Date(hoje+"T12:00:00Z"),mais=n=>new Date(d.getTime()+n*864e5).toISOString().slice(0,10);
+  const seg=-((d.getUTCDay()+6)%7),mes=hoje.slice(0,7),ant=mais(-Number(hoje.slice(8))).slice(0,7);
+  const entre=(a,b)=>t.filter(x=>x.data>=a&&x.data<=b);
+  const cartaoP=(nome,atual,antes,rotulo)=>{const c=cx(nome,medir(atual),somaV(atual)>0?"p":somaV(atual)<0?"n":""),a=acertoDe(atual);
+    c.append(el("span",atual.length+" trade(s) · acerto "+(a===null?"—":a+"%"),"s"));if(antes)c.append(el("span",rotulo+": "+medir(antes),"s"));return c;};
+  $("periodos").replaceChildren(
+    cartaoP("Esta semana",entre(mais(seg),mais(seg+6)),entre(mais(seg-7),mais(seg-1)),"Semana anterior"),
+    cartaoP("Este mês",t.filter(x=>x.data.startsWith(mes)),t.filter(x=>x.data.startsWith(ant)),"Mês anterior"),
+    cartaoP("Desde o início",t));
+
+  $("grupos").replaceChildren(...[["Conta",nomeConta],["Ativo",x=>x.par],["Estratégia",x=>x.estrategia],["Sessão",x=>x.sessao],["Emoção",x=>x.emocao],["Erros",x=>x.erros]].map(([nome,f])=>{
+    const c=el("div",undefined,"c");c.append(el("strong",nome));
+    const g=agrupar(t,f);
+    g.forEach(([k,lista])=>{const r=el("div",undefined,"linha-g"),a=acertoDe(lista),v=somaV(lista);
+      r.append(el("span",k+" ("+lista.length+(a===null?"":" · "+a+"%")+")"),el("strong",medir(lista),v>0?"p":v<0?"n":""));c.append(r);});
+    if(!g.length)c.append(el("span","Sem dados","s"));
+    return c;}));
+}
+function profissional(l,t){
+  if(!t.length){$("pro").textContent="Regista o primeiro trade para veres as estatísticas.";return;}
+  const o=porData(t),g=t.filter(x=>x.valor>0),p=t.filter(x=>x.valor<0),G=somaV(g),P=-somaV(p);
+  const mg=g.length?G/g.length:0,mp=p.length?P/p.length:0,rr=mp?mg/mp:0,pf=P?G/P:0,ac=acertoDe(t)||0;
+  const dias=agrupar(t,x=>x.data),dg=dias.filter(d=>somaV(d[1])>0),dp=dias.filter(d=>somaV(d[1])<0);
+  const q=queda(t),maiorDia=dg.length?somaV(dg[0][1]):0,totalDias=dg.reduce((n,d)=>n+somaV(d[1]),0);
+  const teto=v=>Math.max(0,Math.min(100,Math.round(v)));
+  const eixos=[["Acerto",ac],["Risco/retorno",mp?teto(rr/3*100):mg?100:0],["Profit factor",P?teto(pf/3*100):G?100:0],["Recuperação",q?teto((G-P)/q/3*100):G?100:0],["Consistência",totalDias?teto((1-maiorDia/totalDias)*100):0]];
+  const nota=Math.round(eixos.reduce((n,e)=>n+e[1],0)/5);
+  const par=(a,b,c)=>{const d=el("div",undefined,"par");d.append(el("span",a),el("b",b,c));return d;};
+  const caixa=(nome,valor,classe,...extra)=>{const c=el("div",undefined,"c");c.append(el("span",nome,"s"),el("span",valor,"v "+(classe||"")),...extra);return c;};
+  const barras=parte=>{const d=el("div",undefined,"ticks");for(let i=0;i<24;i++)d.append(el("i","",i<Math.round(parte*24)?"g":""));return d;};
+  const anel=v=>{const a=el("div",undefined,"anel");a.style.setProperty("--p",v);return a;};
+  const desenho=(html,c)=>{const d=el("div");d.innerHTML=html;c.append(d);return c;};
+  const xy=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [160+Math.cos(a)*r,105+Math.sin(a)*r];};
+  const pol=f=>eixos.map((e,i)=>xy(i,f(e)).join(",")).join(" ");
+  const radar='<svg viewBox="0 0 320 200" role="img" aria-label="Pontuação '+nota+' de 100">'+[25,50,75].map(r=>'<polygon points="'+pol(()=>r)+'" fill="none" stroke="#333"/>').join("")+'<polygon points="'+pol(e=>e[1]*.75)+'" fill="#1fc41f66" stroke="#1fc41f" stroke-width="2"/>'+eixos.map((e,i)=>{const [x,y]=xy(i,92);return '<text text-anchor="middle" x="'+x+'" y="'+y+'">'+e[0]+" "+e[1]+"</text>";}).join("")+"</svg>";
+  const pontos=desenho(radar,caixa("Pontuação W.er1fx",t.length<5?"Faltam "+(5-t.length)+" trades":nota+" / 100"));
+  let v=l.reduce((n,k)=>n+k.capital+res(k),0)-G+P;const y=[v,...o.map(x=>v+=x.valor)];
+  const min=Math.min(...y),max=Math.max(...y),pts=y.map((a,i)=>(i*400/(y.length-1))+","+(150-(a-min)/(max-min||1)*120)).join(" "),cor=G>=P?"#1fc41f":"#ff453a";
+  const saldo=desenho('<svg viewBox="0 0 400 180" role="img" aria-label="Evolução do saldo"><polygon points="0,180 '+pts+' 400,180" fill="'+cor+'" opacity=".25"/><polyline points="'+pts+'" fill="none" stroke="'+cor+'" stroke-width="2"/></svg>',caixa("Saldo",usd(v)));
+  pontos.classList.add("larga");saldo.classList.add("larga");
+  const ativos=agrupar(t,x=>x.par).sort((a,b)=>b[1].length-a[1].length);
+  const extremos=(lista,cl)=>lista.length?[par("Maior",usd(Math.max(...lista.map(x=>Math.abs(x.valor)))),cl),par("Menor",usd(Math.min(...lista.map(x=>Math.abs(x.valor)))),cl)]:[];
+  $("pro").replaceChildren(pontos,saldo,
+    caixa("Expectativa por trade",medir(t,t.length)),
+    caixa("Maior queda",usd(q)),
+    caixa("Sequência atual",sequencia(t)),
+    caixa("Resultado total",medir(t),G>=P?"p":"n"),
+    caixa("Ganho médio",usd(mg),"p",...extremos(g,"p")),
+    caixa("Perda média",usd(mp),"n",...extremos(p,"n")),
+    caixa("Ativo mais negociado",ativos[0][0],"",par("Trades",ativos[0][1].length),par("Menos negociado",ativos[ativos.length-1][0])),
+    caixa("Total de trades",t.length,"",par("Compras",t.filter(x=>x.dir==="Compra").length),par("Vendas",t.filter(x=>x.dir==="Venda").length)),
+    caixa("Risco / retorno",rr?"1 : "+rr.toFixed(1):"—","",barras(rr/(1+rr)),par("Perda média",usd(mp),"n"),par("Ganho médio",usd(mg),"p")),
+    caixa("Dias positivos",dg.length+dp.length?Math.round(dg.length/(dg.length+dp.length)*100)+"%":"—","",anel(dg.length/(dg.length+dp.length||1)*100),par("Dias de perda",dp.length),par("Dias de ganho",dg.length)),
+    caixa("Acerto por trade",ac+"%","",anel(ac),par("Perdidos",p.length),par("Ganhos",g.length)),
+    caixa("Profit factor",pf?pf.toFixed(2):"—","",barras(G/(G+P||1)),par("Ganho total",usd(G),"p"),par("Perda total",usd(P),"n")));
+}
+function aba(n){document.querySelectorAll("[data-t]").forEach(d=>d.hidden=d.dataset.t!==n);document.querySelectorAll("[data-aba]").forEach(b=>b.classList.toggle("on",b.dataset.aba===n));}
+let mesVisto=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+const filtrado=()=>$("f-ativo").value||$("f-de").value||$("f-ate").value;
+const filtrar=t=>t.filter(x=>(!$("f-ativo").value||x.par===$("f-ativo").value)&&(!$("f-de").value||x.data>=$("f-de").value)&&(!$("f-ate").value||x.data<=$("f-ate").value));
+function ativos(){
+  const antes=$("f-ativo").value,l=[...new Set(trades.map(t=>t.par))].sort();
+  $("f-ativo").replaceChildren(new Option("Todos",""),...l.map(a=>new Option(a,a)));
+  if(l.includes(antes))$("f-ativo").value=antes;
+}
+const CHAVE="werfx-trading-copia";
+function lembrar(){let u=0;try{u=Number(localStorage.getItem(CHAVE));}catch(e){}$("lembrete").hidden=!(contas.length||trades.length)||Date.now()-u<7*864e5;}
+function valido(d){
+  const n=Number.isFinite,txt=v=>typeof v==="string",data=v=>/^\d{4}-\d\d-\d\d$/.test(v);
+  if(d&&d.regras!==undefined&&!(Array.isArray(d.regras)&&d.regras.every(txt)))return false;
+  if(d&&d.revisoes!==undefined&&!(d.revisoes&&Object.values(d.revisoes).every(v=>v&&txt(v.corrigir)&&txt(v.forecast))))return false;
+  if(d&&Array.isArray(d.trades)&&!d.trades.every(t=>t&&(t.regras===undefined||(Array.isArray(t.regras)&&t.regras.every(txt)))))return false;
+  if(d&&d.forecasts!==undefined&&!(Array.isArray(d.forecasts)&&d.forecasts.every(f=>f&&data(f.data)&&["ativo","vies","resultado","trades","narrativa"].every(x=>txt(f[x]))&&f.links&&Object.values(f.links).every(txt)&&Object.values(f.notas||{}).every(txt)&&Array.isArray(f.prints)&&f.prints.every(i=>txt(i)&&i.startsWith("data:image/")))))return false;
+  return !!d&&d.app==="werfx-trading"&&Array.isArray(d.contas)&&Array.isArray(d.trades)&&Array.isArray(d.erros)&&d.erros.every(txt)&&!!d.notas&&typeof d.notas==="object"
+    &&d.contas.every(k=>k&&n(k.id)&&["nome","tipo","firma","fase","estado"].every(x=>txt(k[x]))&&NUM.every(x=>n(k[x]))&&Array.isArray(k.historico)&&k.historico.every(h=>h&&data(h.data)&&n(h.valor)))
+    &&d.trades.every(t=>t&&n(t.conta)&&n(t.valor)&&n(t.r)&&data(t.data)&&TT.every(x=>txt(t[x]))&&Array.isArray(t.erros)&&t.erros.every(txt)&&Array.isArray(t.prints)&&t.prints.every(i=>txt(i)&&i.startsWith("data:image/")));
+}
+let lida=null;
+async function exportar(){
+  const nome="werfx-copia-"+agora()+".json",texto=JSON.stringify({app:"werfx-trading",contas,trades,notas,erros,regras,revisoes,forecasts});
+  const feito=()=>{try{localStorage.setItem(CHAVE,Date.now());}catch(e){}lembrar();$("c-estado").textContent="✓ Cópia criada: "+nome;};
+  try{
+    const f=new File([texto],nome,{type:"application/json"});
+    if(navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});feito();return;}
+  }catch(e){if(e.name==="AbortError")return;}
+  const a=el("a");a.href=URL.createObjectURL(new Blob([texto],{type:"application/json"}));a.download=nome;document.body.append(a);a.click();a.remove();feito();
+}
+let regras=[],revisoes={},cumpridas=[],desvio=0;
+function verRegras(){
+  $("t-regras").replaceChildren(...regras.map(x=>{const on=cumpridas.includes(x),b=el("button",(on?"✓ ":"")+x,on?"cheio":"");b.type="button";b.setAttribute("aria-pressed",on);
+    b.onclick=()=>{cumpridas=on?cumpridas.filter(y=>y!==x):[...cumpridas,x];verRegras();};return b;}));
+  if(!regras.length)$("t-regras").textContent="Cria as tuas regras no Diário, em As minhas regras.";
+}
+function semana(){
+  $("r-lista").replaceChildren(...regras.map(x=>{const l=el("div",undefined,"par2"),b=el("button","Apagar");b.onclick=()=>{regras=regras.filter(y=>y!==x);gravar();mostrar();};l.append(el("span",x),b);return l;}));
+  const todos=trades.filter(x=>x.regrasTotal>0);
+  $("r-stats").replaceChildren(...[["Cumpri as regras",todos.filter(x=>x.regras.length>=x.regrasTotal)],["Não cumpri",todos.filter(x=>x.regras.length<x.regrasTotal)]].map(([n,l])=>{
+    const s=somaV(l),ac=acertoDe(l),c=cx(n,usd(s),s>0?"p":s<0?"n":"");c.append(el("span",l.length+" trade(s) · acerto "+(ac===null?"—":ac+"%"),"s"));return c;}));
+}
+const abertos=new Set();
+let forecasts=[],eF=null,fPrints=[];
+const GRUPOS=[["2️⃣ LEITURA DE CONTEXTO (HTF)",[["mensal","Mensal"],["semanal","Semanal"],["diario","Diário"]]],["3️⃣ LEITURA DE CONTEXTO (MTF)",[["h4","4H"],["h1","1H"]]],["4️⃣ LEITURA DE CONTEXTO (LTF)",[["m15","15m"],["m5","5m"]]]];
+const DEPOIS=[["pd","D"],["ph4","4H"],["ph1","1H"],["pm15","15m"],["pm5","5m"]];
+const CHAVES=[...GRUPOS.flatMap(g=>g[1]),...DEPOIS].map(x=>x[0]);
+const ESTADO={pendente:"🟡 RESULTADO: pendente",certo:"🟢 RESULTADO: aconteceu",errado:"🔴 RESULTADO: falhou",nao:"⚪ RESULTADO: não ativou"};
+function imagemDe(u){
+  if(!/^https?:\/\//i.test(u))return "";
+  const tv=u.match(/tradingview\.com\/x\/(\w+)/);if(tv)return "https://s3.tradingview.com/snapshots/"+tv[1][0].toLowerCase()+"/"+tv[1]+".png";
+  return /\.(png|jpe?g|gif|webp)(\?|$)/i.test(u)?u:"";
+}
+function ligacao(rotulo,u,imagens,nota){
+  const d=el("div",rotulo+": ");
+  if(/^https?:\/\//i.test(u)){const a=el("a",u);a.href=u;a.target="_blank";a.rel="noopener noreferrer";d.append(a);const i=imagemDe(u);if(i)imagens.push(i);}else d.append(u);
+  if(nota)d.append(el("em"," — "+nota));
+  return d;
+}
+function feed(){
+  const fim=forecasts.filter(f=>f.resultado==="certo"||f.resultado==="errado"),ok=fim.filter(f=>f.resultado==="certo").length;
+  $("fc-stats").textContent="W.er1fx Forecast · "+forecasts.length+" publicação(ões) · acerto "+(fim.length?Math.round(ok/fim.length*100)+"%":"—");
+  let dia="";const nos=[];
+  [...forecasts].sort((a,b)=>a.data.localeCompare(b.data)).forEach(f=>{
+    if(f.data!==dia){dia=f.data;nos.push(el("div",dia.split("-").reverse().join("/"),"tg-dia"));}
+    const m=el("article",undefined,"tg-msg"),imagens=[];
+    const chave=f.data+f.ativo,aberto=abertos.has(chave);
+    const cab=el("button",(aberto?"▾ ":"▸ ")+f.ativo+" | "+f.vies+" · "+ESTADO[f.resultado].split(" ")[0],"cab");cab.setAttribute("aria-expanded",aberto);
+    cab.onclick=()=>{aberto?abertos.delete(chave):abertos.add(chave);feed();};
+    GRUPOS.forEach(([t,c])=>{const x=c.filter(([k])=>f.links[k]||(f.notas||{})[k]);if(x.length)m.append(el("p",t),...x.map(([k,n])=>ligacao("- "+n,f.links[k]||"",imagens,(f.notas||{})[k])));});
+    m.append(el("p",ESTADO[f.resultado]),...f.trades.split("\n").filter(Boolean).map((u,i)=>{const [link,...c]=u.trim().split(/\s+/);return /^https?:/i.test(link)?ligacao("trade "+(i+1),link,imagens,c.join(" ")):ligacao("trade "+(i+1),u.trim(),imagens);}));
+    if(f.narrativa)m.append(el("p",f.narrativa));
+    DEPOIS.filter(([k])=>f.links[k]||(f.notas||{})[k]).forEach(([k,n])=>m.append(ligacao(n,f.links[k]||"",imagens,(f.notas||{})[k])));
+    const g=el("div",undefined,"prints");g.append(...grelha([...imagens,...f.prints]));
+    const b=el("div",undefined,"l"),ed=el("button","Editar"),ap=el("button","Apagar");
+    ed.onclick=()=>abrirF(f);
+    ap.onclick=()=>{if(ap.textContent==="Apagar"){ap.textContent="Confirmar apagar";return;}forecasts=forecasts.filter(x=>x!==f);gravar();feed();};
+    b.append(ed,ap);m.append(g,b);if(!aberto)m.replaceChildren();m.prepend(cab);nos.push(m);});
+  if(!nos.length)nos.push(el("div","Ainda não há mensagens. Publica o forecast de hoje.","tg-dia"));
+  $("fc-feed").replaceChildren(...nos);
+}
+function printsF(){$("fc-prints").replaceChildren(...grelha(fPrints,n=>{fPrints.splice(n,1);printsF();}));}
+function abrirF(f){
+  eF=f||null;
+  $("fc-data").value=f?f.data:agora();$("fc-ativo").value=f?f.ativo:"";$("fc-vies").value=f?f.vies:"Bullish";
+  $("fc-resultado").value=f?f.resultado:"pendente";$("fc-trades").value=f?f.trades:"";$("fc-narrativa").value=f?f.narrativa:"";
+  CHAVES.forEach(k=>{$("fc-"+k).value=f&&f.links[k]||"";$("fc-c-"+k).value=f&&(f.notas||{})[k]||"";});
+  fPrints=f?[...f.prints]:[];$("fc-msg").textContent="";printsF();$("fc-janela").showModal();
+}
+async function juntarF(l){for(const x of [...l].filter(x=>x.type.startsWith("image/"))){try{fPrints.push(await reduzir(x));}catch(e){$("fc-msg").textContent="Não consegui ler uma imagem.";}}printsF();}
+function campos(){
+  const prop=$("tipo").value==="prop";
+  $("prop").hidden=!prop;document.querySelector(".so-prop").hidden=!prop;
+  document.querySelectorAll(".tipos button").forEach(b=>{const on=b.dataset.tipo===$("tipo").value;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+}
+function formatar(t){
+  const m=String(t).replace("−","-").replace(/[^\d.\-]/g,""),[int,...d]=m.replace(/(?!^)-/g,"").split(".");
+  const sinal=int.startsWith("-")?"-":"",n=int.replace("-","");
+  return sinal+n.replace(/\B(?=(\d{3})+(?!\d))/g,",")+(d.length?"."+d.join("").slice(0,2):"");
+}
+document.querySelectorAll(".num").forEach(i=>i.addEventListener("input",()=>i.value=formatar(i.value)));
+document.querySelectorAll(".tipos button").forEach(b=>b.onclick=()=>{$("tipo").value=b.dataset.tipo;campos();});
+function fechar(){limpar();$("janela").close();}
+$("nova").onclick=()=>{limpar();$("tipo").value="propria";$("j-titulo").textContent="Nova conta";$("mais").open=false;campos();$("janela").showModal();};
+function limpar(){edit=null;["nome","firma",...NUM].forEach(x=>$(x).value="");$("fase").value="1";$("estado").value="Ativa";$("msg").textContent="";}
+$("guardar").onclick=()=>{
+  const k={};TXT.forEach(x=>k[x]=$(x).value.trim());NUM.forEach(x=>k[x]=dec($(x).value));
+  if(k.tipo==="propria"){k.taxa=0;k.levantado=0;}
+  if(!k.nome||!(k.capital>0)||NUM.some(x=>!Number.isFinite(k[x])||(x!=="inicial"&&k[x]<0))){$("msg").textContent="Escreve o nome, um capital maior que zero e números válidos.";return;}
+  k.id=edit?edit.id:Date.now()+Math.random();k.historico=edit?edit.historico:[];k.faseInicial=edit?edit.faseInicial:k.fase;
+  contas=edit?contas.map(x=>x===edit?k:x):[...contas,k];
+  gravar();mostrar();fechar();
+};
+$("cancelar").onclick=fechar;
+$("ver-regras").onclick=()=>$("d-regras").showModal();$("regras-fechar").onclick=()=>$("d-regras").close();
+$("fc-novo").onclick=()=>abrirF();$("fc-fechar").onclick=()=>$("fc-janela").close();
+$("fc-ficheiros").onchange=async()=>{await juntarF($("fc-ficheiros").files);$("fc-ficheiros").value="";};
+document.addEventListener("paste",e=>{if($("fc-janela").open&&e.clipboardData.files.length){e.preventDefault();juntarF(e.clipboardData.files);}});
+$("fc-guardar").onclick=()=>{
+  const f={data:$("fc-data").value,ativo:$("fc-ativo").value.trim().toUpperCase(),vies:$("fc-vies").value,resultado:$("fc-resultado").value,trades:$("fc-trades").value.trim(),narrativa:$("fc-narrativa").value.trim(),links:{},notas:{},prints:fPrints};
+  CHAVES.forEach(k=>{f.links[k]=$("fc-"+k).value.trim();f.notas[k]=$("fc-c-"+k).value.trim();});
+  if(!f.data||!f.ativo){$("fc-msg").textContent="Preenche a data e o ativo.";return;}
+  forecasts=eF?forecasts.map(x=>x===eF?f:x):[...forecasts,f];
+  gravar();feed();$("fc-janela").close();
+};
+$("r-add").onclick=()=>{const x=$("r-nova").value.trim();if(!x||regras.includes(x))return;regras.push(x);$("r-nova").value="";gravar();mostrar();};
+$("exportar").onclick=exportar;
+$("importar").onchange=async()=>{lida=null;$("confirmar").hidden=true;
+  try{const d=JSON.parse(await $("importar").files[0].text());if(!valido(d))throw 0;lida=d;$("confirmar").hidden=false;
+    $("c-estado").textContent="Cópia com "+d.contas.length+" conta(s) e "+d.trades.length+" trade(s).";}
+  catch(e){$("c-estado").textContent="Ficheiro inválido. Nada foi alterado.";}};
+$("confirmar").onclick=()=>{contas=lida.contas;trades=lida.trades;notas=lida.notas;erros=lida.erros;regras=lida.regras||[];revisoes=lida.revisoes||{};forecasts=lida.forecasts||[];lida=null;$("confirmar").hidden=true;$("importar").value="";$("seletor").value="";
+  gravar();mostrar();$("c-estado").textContent="✓ Dados importados.";};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+["f-ativo","f-de","f-ate"].forEach(i=>$(i).onchange=()=>{if(i==="f-de"&&$(i).value){mesVisto=new Date($(i).value+"T12:00:00");mesVisto.setDate(1);}mostrar();});
+$("f-limpar").onclick=()=>{["f-ativo","f-de","f-ate"].forEach(i=>$(i).value="");mostrar();};
+$("m-ant").onclick=()=>{mesVisto=new Date(mesVisto.getFullYear(),mesVisto.getMonth()-1,1);mostrar();};
+$("m-seg").onclick=()=>{mesVisto=new Date(mesVisto.getFullYear(),mesVisto.getMonth()+1,1);mostrar();};$("ver-contas").onclick=()=>$("d-contas").showModal();$("d-fechar").onclick=()=>$("d-contas").close();document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>aba(b.dataset.aba));$("ver-stats").onclick=()=>{aba("geral");$("stats").showModal();};$("stats-fechar").onclick=()=>$("stats").close();$("unidade").onchange=mostrar;$("seletor").onchange=mostrar;
+const telemovel=()=>window.innerWidth<=750;
+$("menu").onclick=()=>document.body.classList.toggle(telemovel()?"aberto":"oculto");
+$("fundo").onclick=()=>document.body.classList.remove("aberto");
+function tema(t){document.documentElement.dataset.tema=t;$("tema").textContent=t==="claro"?"Modo escuro":"Modo claro";try{localStorage.setItem("werfx-trading-tema",t);}catch(e){}}
+$("tema").onclick=()=>tema(document.documentElement.dataset.tema==="claro"?"escuro":"claro");
+let guardado="claro";try{guardado=localStorage.getItem("werfx-trading-tema")||"claro";}catch(e){}
+function vista(){
+  const n={dashboard:"Dashboard",contas:"Contas",diario:"Diário",copia:"Cópia de segurança",forecast:"Forecast"};
+  const a=n[location.hash.slice(1)]?location.hash.slice(1):"dashboard";
+  Object.keys(n).forEach(k=>$("v-"+k).hidden=k!==a);
+  document.querySelector(".so-dash").hidden=a!=="dashboard";
+  $("filtros").hidden=a!=="dashboard"&&a!=="diario";
+  document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("ativo",x.getAttribute("href")==="#"+a));
+  $("titulo").textContent=n[a];document.body.classList.remove("aberto");$("aviso").textContent="";
+}
+window.addEventListener("hashchange",vista);
+document.querySelectorAll("dialog").forEach(d=>document.body.append(d));
+tema(guardado);campos();vista();mostrar();abrir();
+</script></body></html>
